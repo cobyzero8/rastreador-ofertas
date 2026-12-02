@@ -131,7 +131,7 @@ if "scraper_result" not in st.session_state: st.session_state.scraper_result = N
 def botonera_independiente():
     st.write("### 🔍 Filtrar Patrullaje por Categoría:")
     st.write("**Básicos:**")
-    c1, c2, c3, c4 = st.columns(4)
+    c1, c2, c3, c4, c5 = st.columns(5)
     with c1:
         if st.button("🌐 TODOS", use_container_width=True, type="primary" if st.session_state.filtro_activo == "TODOS" else "secondary"):
             st.session_state.filtro_activo = "TODOS"
@@ -142,6 +142,9 @@ def botonera_independiente():
         if st.button("👟 ZAPATILLAS", use_container_width=True, type="primary" if st.session_state.filtro_activo == "ZAPATILLAS" else "secondary"):
             st.session_state.filtro_activo = "ZAPATILLAS"
     with c4:
+        if st.button("🛠️ HERRAMIENTAS", use_container_width=True, type="primary" if st.session_state.filtro_activo == "HERRAMIENTAS" else "secondary"):
+            st.session_state.filtro_activo = "HERRAMIENTAS"
+    with c5:
         if st.button("📦 OTROS", use_container_width=True, type="primary" if st.session_state.filtro_activo == "OTROS" else "secondary"):
             st.session_state.filtro_activo = "OTROS"
 
@@ -235,6 +238,7 @@ if menu == "📈 Ver Dashboard / Ofertas":
 
         if f_activo == "PERFUMES": query = query.ilike("identificador", "%PERFUME%")
         elif f_activo == "ZAPATILLAS": query = query.or_("identificador.ilike.%ZAPATILLA%,identificador.ilike.%CALZADO%")
+        elif f_activo == "HERRAMIENTAS": query = query.ilike("identificador", "%HERRAMIENTA%")
         elif f_activo == "POLOS": query = query.ilike("identificador", "%POLO%")
         elif f_activo == "CASACAS": query = query.or_("identificador.ilike.%CASACA%,identificador.ilike.%POLERA%")
         elif f_activo == "SHORTS": query = query.ilike("identificador", "%SHORT%")
@@ -429,7 +433,7 @@ elif menu == "🛠️ Configurar Radares y URLs":
     except Exception:
         pass
     lista_tiendas = obtener_tiendas_dinamicas()
-    cats_form = ["Perfumes", "Zapatillas", "Ropa (Medias)", "Ropa (Polos)", "Ropa (Casacas/Poleras)", "Ropa (Shorts)", "Ropa (Buzos)", "Audifonos", "TV", "Parlante", "Barra de sonido", "Celular", "PC / Laptop", "Refrigeradora", "Lavadora", "Electrodomesticos", "Campana Extractora", "Cama", "Otros"]
+    cats_form = ["Perfumes", "Zapatillas", "Herramientas", "Ropa (Medias)", "Ropa (Polos)", "Ropa (Casacas/Poleras)", "Ropa (Shorts)", "Ropa (Buzos)", "Audifonos", "TV", "Parlante", "Barra de sonido", "Celular", "PC / Laptop", "Refrigeradora", "Lavadora", "Electrodomesticos", "Campana Extractora", "Cama", "Otros"]
 
     with st.container(border=True):
         col_tit, col_canc = st.columns([6, 1])
@@ -469,7 +473,7 @@ elif menu == "🛠️ Configurar Radares y URLs":
                 cat_map = {
                     "medias": "ROPA_MEDIAS", "polos": "ROPA_POLOS", "casacas": "ROPA_CASACAS",
                     "poleras": "ROPA_CASACAS", "shorts": "ROPA_SHORTS", "buzos": "ROPA_BUZOS",
-                    "perfume": "PERFUMES", "zapatilla": "ZAPATILLAS", "audifono": "AUDIFONOS",
+                    "perfume": "PERFUMES", "zapatilla": "ZAPATILLAS", "herramienta": "HERRAMIENTAS", "audifono": "AUDIFONOS",
                     "tv": "TV", "parlante": "PARLANTE", "barra": "BARRA_DE_SONIDO",
                     "celular": "CELULAR", "pc": "PC", "laptop": "PC",
                     "refrigeradora": "REFRIGERADORA", "lavadora": "LAVADORA",
