@@ -89,6 +89,7 @@ def cumple_filtro_categoria(filtro: str, identificador: str) -> bool:
     diccionario_sinonimos = {
         "POLOS": ["POLO", "CAMISETA"],
         "ZAPATILLAS": ["ZAPATILLA", "CALZADO", "SNEAKER"],
+        "HERRAMIENTAS": ["HERRAMIENTA", "HERRAMIENTAS", "TALADRO", "AMOLADORA", "SIERRA", "ATORNILLADOR", "LLAVE DE IMPACTO", "LIJADORA"],
         "PERFUMES": ["PERFUME", "COLONIA", "FRAGANCIA"],
         "CASACAS": ["CASACA", "POLERA", "JACKET", "HOODIE"],
         "SHORTS": ["SHORT", "BERMUDA"],
