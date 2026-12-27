@@ -11,3 +11,4 @@ telethon
 pandas
 st-annotated-text
 google-genai
+psutil
