@@ -3,13 +3,22 @@ name: Patrullero de Ofertas Coby 24/7
 on:
   schedule:
     - cron: '0 */2 * * *'
-  push:
-    branches: [ "main" ]
   workflow_dispatch:
+    inputs:
+      filtro:
+        description: 'Filtro a escanear (ej. TODOS, HERRAMIENTAS, RIPLEY, CARSA, OECHSLE)'
+        required: false
+        default: 'TODOS'
+        type: string
+
+concurrency:
+  group: coby-patrullaje-ofertas
+  cancel-in-progress: false
 
 jobs:
   cron_scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Descargando Repositorio
         uses: actions/checkout@v4
@@ -26,14 +35,20 @@ jobs:
 
       - name: Ejecutando Patrullaje de Ofertas
         env:
+          COBY_CLI_MODE: "1"
+          PYTHONUNBUFFERED: "1"
+          PATROL_FILTER: ${{ inputs.filtro || 'TODOS' }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
           SCRAPERAPI_KEY_2: ${{ secrets.SCRAPERAPI_KEY_2 }}
           SCRAPERAPI_RIPLEY_KEY: ${{ secrets.SCRAPERAPI_RIPLEY_KEY }}
           SCRAPERAPI_JBL_KEY: ${{ secrets.SCRAPERAPI_JBL_KEY }}
+          SCRAPERAPI_JBL_KEY_2: ${{ secrets.SCRAPERAPI_JBL_KEY_2 }}
           SCRAPERAPI_PLATANITOS_KEY: ${{ secrets.SCRAPERAPI_PLATANITOS_KEY }}
+          SCRAPERAPI_PLATANITOS_KEY_2: ${{ secrets.SCRAPERAPI_PLATANITOS_KEY_2 }}
         run: |
-          python -c "import os; from patrol import revisar_ofertas; print(revisar_ofertas('TODOS'))"
+          python patrol.py
